@@ -1,10 +1,22 @@
 \begin{abstract}
-Approached with the task of detecting distracted drivers, we studied image-based distracted driver detection models on the State Farm Distracted Driver Detection (SFDDD) dataset, viewing several images from the dashboard including: safe driving, texting, phone calls, and reaching behind the passenger seat.
-Distracted driving is a leading cause of road accidents, and automated in-cabin monitoring could enable timely driver alerts. 
-We trained and fine tuned models from Kaggle's competition using [methods], and we evaluated with a driver-disjoint 70-30 test split.
-Our best model achieves an accuracy of [X\%].
-Denote about errors
-These results suggest 
+Near-perfect accuracies above 99\% make distracted driver detection on the
+State Farm dataset look solved, yet most of that performance is an illusion.
+Random frame splits leak near-identical frames across training and
+evaluation, letting networks memorize \emph{who} is driving rather than
+\emph{what} they are doing. Under a strict driver-disjoint split, an ImageNet
+ResNet-18 drops from 99.7\% to 85.5\% cross-validation accuracy, and a
+from-scratch model collapses to 50.7\%. To break these driver shortcuts, we
+pair ResNet-18 with shoulder-normalized pose fusion and a training-only
+driver adversary. Standard gradient reversal only fools the driver classifier,
+leaving driver identity easy to recover from the features. Replacing it with a
+bounded uniform confusion loss removes over 60\% of excess visual identity
+across linear and nonlinear probes. Erasing identity alone leaves action
+accuracy flat, but pairing confusion loss with pose geometry creates a clear
+synergy. Our full model reaches 87.3\% cross-validation accuracy (87.1\%
+macro-F1) with roughly half the fold-to-fold spread, cuts error on the hardest
+driver from 69.7\% to 42.5\%, and lowers log-loss on four unseen test drivers
+from 0.408 to 0.286 at comparable accuracy (92.7\% versus 93.4\% for the
+baseline). These
+gains widen when training drivers are scarce, showing how geometric priors
+and bounded identity removal build more reliable cross-driver models.
 \end{abstract}
-
-
