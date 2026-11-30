@@ -7,6 +7,14 @@
 
 To test whether explicit geometric priors and identity removal reduce driver memorization on unseen subjects, we compare non-neural baselines against a controlled sequence of convolutional models trained under identical driver-disjoint splits.
 
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/model.pdf}
+  \caption{\textbf{Architecture overview (Configs~\texttt{D-I} and~\texttt{F-I}).}
+  A $224 \times 224$ frame passes through a ResNet-18 visual stream (blue) and an optional body-centered pose stream (orange), whose embeddings are concatenated to predict the 10 distraction classes. During training, a driver head attaches to the visual embedding $\mathbf{f}_{\text{vis}}$ to learn driver identity (red dashed arrow) while sending adversarial gradients back into the visual backbone to erase it (purple dashed arrows). See Section~\ref{sec:network} for full details.}
+  \label{fig:model}
+\end{figure*}
+
 %-------------------------------------------------------------------------
 \subsection{Classical Baselines}
 % Source: distracted_driver.ipynb Section 12 (rainforest/hog_random_forest.py features).
@@ -21,13 +29,6 @@ To quantify what end-to-end convolutional learning buys over simpler feature pip
 \subsection{Network Architecture}
 \label{sec:network}
 % Source: distracted_driver.ipynb Section 4 (DriverNet), table_model_parameters.csv.
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/model.pdf}
-  \caption{\textbf{Architecture overview (Configs~\texttt{D-I} and~\texttt{F-I}).}
-  A $224 \times 224$ frame passes through a ResNet-18 visual stream (blue) and an optional body-centered pose stream (orange), whose embeddings are concatenated to predict the 10 distraction classes. During training, a driver head attaches to the visual embedding $\mathbf{f}_{\text{vis}}$ to learn driver identity (red dashed arrow) while sending adversarial gradients back into the visual backbone to erase it (purple dashed arrows). See Section~\ref{sec:network} for full details.}
-  \label{fig:model}
-\end{figure*}
 
 
 \paragraph{Visual Stream.}

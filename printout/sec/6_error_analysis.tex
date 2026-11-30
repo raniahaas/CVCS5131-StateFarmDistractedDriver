@@ -32,11 +32,11 @@ To better understand the differences in the classes, we can look at the most fre
 
 
 \begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Common Confusion Pairs:} Some common confusion pairs are (c9,c0), (c8,c6), (c2,c8). From Table 6, The ones with the most errors are C9 and C0 where it gets mistaken the most taking up 24\% of all the errors, this could be caused by the fact that verbal conversations do look like normal driving and vice versa. c8 and c6 are often misclassified as well because the actions of doing hair/makeup and drinking both bring the hand closer to the face.
+  \item \textbf{Common Confusion Pairs:} Some common confusion pairs are (c9,c0), (c8,c6), (c2,c8). From Table~\ref{tab:error-pairs}, The ones with the most errors are C9 and C0 where it gets mistaken the most taking up 24\% of all the errors, this could be caused by the fact that verbal conversations do look like normal driving and vice versa. c8 and c6 are often misclassified as well because the actions of doing hair/makeup and drinking both bring the hand closer to the face.
   
-  \item\textbf{Persistent Misclassified Images: }after doing the last fold, the model kept getting c9s as c8s, c2s as c7s, and c8s as c7s, those images were misclassified with high confidence as seen in Figure 5. One notable thing is that those actions often have similar arm and hand positions, this could mean that a static pose can be ambiguous when the driver or the action is not clearly visible so these cases do not support that the drivers caused these errors.
+  \item\textbf{Persistent Misclassified Images: }after doing the last fold, the model kept getting c9s as c8s, c2s as c7s, and c8s as c7s, those images were misclassified with high confidence as seen in Figure~\ref{fig:persistent-errors}. One notable thing is that those actions often have similar arm and hand positions, this could mean that a static pose can be ambiguous when the driver or the action is not clearly visible so these cases do not support that the drivers caused these errors.
 
-  \item\textbf{Errors by drivers: } Performance across held-out drivers are varied. The model successfully reduced the error rates on the held-out drivers such as p072 and p081 by 27.2\% and 25.6\% as seen in table 7, but also increased around 5-7\% on the training drivers. One driver particularly still holds that most error rate on both A-I and F-I model, which is driver p072. This could be caused by ambiguous frames, or their poses and hand positions might differ from training but image inspections will be needed to determine wether the cause is related to pose, visibility or distribution of activities
+  \item\textbf{Errors by drivers: } Performance across held-out drivers are varied. The model successfully reduced the error rates on the held-out drivers such as p072 and p081 by 27.2\% and 25.6\% as seen in Table~\ref{tab:driver-errors}, but also increased around 5-7\% on the training drivers. One driver particularly still holds that most error rate on both A-I and F-I model, which is driver p072. This could be caused by ambiguous frames, or their poses and hand positions might differ from training but image inspections will be needed to determine wether the cause is related to pose, visibility or distribution of activities
 \end{itemize}
 
 
@@ -61,9 +61,9 @@ Talking on phone, right (c2) $\rightarrow$ hair/makeup (c8) & 94 & 3.8\% \\
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=1\columnwidth]{fig11c_error_persistent.png}
+  \includegraphics[width=1\columnwidth]{figures/fig11c_error_persistent.png}
   \caption{Persistent misclassified images from last fold.}
-  \label{fig:your_label}
+  \label{fig:persistent-errors}
 \end{figure}
 
 \begin{table}[t]

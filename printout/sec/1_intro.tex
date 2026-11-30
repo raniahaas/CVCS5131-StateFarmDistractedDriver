@@ -1,24 +1,62 @@
 \section{Introduction}
 \label{sec:intro}
 
-One of the largest issues within driving is collions due to distracted drivers.
-In 2024, over 300,000 US drivers were injured due to distracted drivers\cite{nhstaStats}.
-Regulating driving and introducing methods to reduce distracted driving is a signficant issue effecting not only drivers but also manufacters and insurance companies.
-One response was the State Farm Distracted Driver Detection (SFDDD) dataset, released by State Farm as a Kaggle competition which tasked users with developing a computer vision model to accuratley detect distracted driving.
+Collisions caused by distracted driving remain one of the largest safety
+issues on the road, injuring over 300,000 people annually in the United
+States~\cite{nhtsa2026} and posing a major concern for drivers, automakers,
+and insurers alike. A widely studied benchmark for automated in-cabin
+monitoring is the State Farm Distracted Driver Detection (SFDDD) dataset,
+originally released as a Kaggle competition to advance vision-based
+distraction recognition.
 
-The dataset contains 22,424 frames consisting of 26 different drivers performing ten different activites, consisting of screen-grab images from a longer video--making lots of images nearly identical.
-If the frames are split at random, the same driver can land on both sides of the split, allowing simple models to score above a 99\% by just recognizing the driver rather than the action of distracted driving.
-Published results are therefore hard to compare without an even point of distinction of the split protocol, since a sore can reflect either the person or the activity.
+SFDDD contains 22,424 frames of 26 drivers performing ten activities,
+captured as sequential video grabs that leave many frames nearly identical.
+Under a random frame split, the same driver lands on both sides, allowing
+models to clear 99\% accuracy simply by recognizing the driver rather than
+the distraction~\cite{yan2016driving,mittal2023catcaps,ma2024vitdd}. As prior
+cross-driver studies note~\cite{eraqi2019driver,zhangCrossDriver}, published
+results cannot be compared without distinguishing the split protocol, since
+a high score may reflect either the person or the activity.
 
-Sought to find an answer if a CNN trained on the SFDD dataset learns who the driver is or what the driver is doing, and is there a way to reduce its reliance on identity?
-To answer this, we built a driver-grouped evaluation protocl that uses a three-fold cross-validation over 22 separate development drivers and foure frozen test drivers that are scored once.
-Each driver is paired with a controlled comparision of four additions to an ImageNet initialized ResNet-18 baselise--which acts as an adversarial driver identity trained with confusion loss and a fusion of upper-body keypoints.
+We ask whether a convolutional neural network (CNN) trained on SFDDD learns
+\emph{who} the driver is or \emph{what} they are doing, and how to curb its
+reliance on driver identity. Using strict driver-grouped evaluation---3-fold
+cross-validation over 22 development drivers alongside 4 frozen test drivers
+scored once---we benchmark classical Random Forest
+baselines~\cite{breiman2001rf,dalal2005hog} against a controlled ResNet-18
+ablation ladder~\cite{he2016resnet} trained both from scratch and from
+ImageNet weights~\cite{russakovskyImageNet2015}. To block appearance
+shortcuts, we test shoulder-normalized upper-body pose
+fusion~\cite{he2017maskrcnn} alongside a training-only driver-identity
+adversary comparing gradient reversal (GRL)~\cite{ganin2016dann} against
+uniform confusion loss~\cite{tzeng2015confusion,alvi2018turning}.
 
-Our results noted errors, but produced very valueable information for the process and analysis moving forward.
-Moving from random to driver grouped evaluation reduces the baseline's accuracy from 0.997 to 0.855 $\pm$ 0.051, and a classical HOG and random forest baseline from 0.994 to 0.590.
-This data shows truly how much driver leakage effects our performance throughout.
-Our full mode, which combines the confusion loss with pose fusion, improves cross-validated accuracy by 1.8 points (0.873 $\pm$) and reaches 0.927 on the test drivers where baseline scores 0.934.
-The differences can be accounted for based on the size of the driver-to-driver spread that is observed.
-Showing that accuracy alone cannot separate the models.
-The clearer bennegits appear in calibration (testing log-loss of 0.286 against 0.408) and in the driver identity probe, which signifies how much identity the learned features carry.
-
+Our main contributions are as follows:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Driver leakage and classical baselines.} Moving from random
+  to driver-grouped folds drops ImageNet ResNet-18 from 0.997 to
+  $0.855 \pm 0.051$ accuracy, a classical HOG Random Forest from 0.994 to
+  0.590, and from-scratch ResNet-18 from 0.997 to 0.507. By contrast, a
+  Random Forest on 9 body-centered keypoints reaches 0.795, outperforming
+  every from-scratch CNN.
+  \item \textbf{Why gradient reversal fails.} Standard GRL barely lowers
+  visual driver identifiability because its unbounded loss lets the
+  backbone relabel drivers instead of erasing them. Switching to a bounded
+  uniform confusion loss removes over 60\% of excess visual identity across
+  linear and nonlinear probes at zero test-time cost.
+  \item \textbf{Pose-guided synergy, calibration, and robustness.} Pairing
+  confusion loss with body-centered pose fusion (\texttt{F-I}) lifts
+  cross-validation accuracy by 1.8 points ($0.873 \pm 0.021$), roughly
+  halves fold-to-fold spread, and cuts errors on the two hardest
+  development drivers by over 25 points. On the four frozen test drivers,
+  where driver-to-driver spread keeps raw accuracy close to baseline
+  (0.927 vs.\ 0.934), the clearer gains appear in calibration (0.286 vs.\
+  0.408 log-loss) and the driver-identity probe (0.389 vs.\ 0.558).
+  \item \textbf{Driver scaling and protocol-aware SOTA comparison.} Scaling
+  the training pool from 5 to 22 drivers shows that pose fusion and
+  adversarial regularization help most when drivers are scarce and that
+  accuracy has not saturated at 22 drivers. Finally, we qualify our results
+  strictly by split protocol against recent SFDDD CNN, Transformer, and
+  disentanglement
+  benchmarks~\cite{hssayeni2017,essahraui2026,zhangCrossDriver,doshiAnchorVIT,ma2024vitdd,celona2026dbmnet}.
+\end{itemize}
