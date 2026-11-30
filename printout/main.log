@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  30 NOV 2026 12:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  30 NOV 2026 13:01
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -440,64 +440,48 @@ Package natbib Warning: Citation `doshiAnchorVIT' on page 2 undefined on input l
 
 Package natbib Warning: Citation `eraqi2019driver' on page 2 undefined on input line 44.
 
-) (./sec/3_data_split.tex
+) (./sec/3_data_split.tex [2]
 
-LaTeX Warning: Reference `fig:leakage' on page 1 undefined on input line 9.
-
-<figures/fig01_class_and_driver_balance.png, id=16, 1004.19165pt x 281.1303pt>
-File: figures/fig01_class_and_driver_balance.png Graphic file (type png)
-<use figures/fig01_class_and_driver_balance.png>
-Package pdftex.def Info: figures/fig01_class_and_driver_balance.png  used on input line 12.
-(pdftex.def)             Requested size: 496.85625pt x 139.09772pt.
-[2]
-
-Package natbib Warning: Citation `yan2016driving' on page 3 undefined on input line 23.
+Package natbib Warning: Citation `yan2016driving' on page 3 undefined on input line 17.
 
 
-Package natbib Warning: Citation `eraqi2019driver' on page 3 undefined on input line 25.
+Package natbib Warning: Citation `eraqi2019driver' on page 3 undefined on input line 19.
 
 
-Package natbib Warning: Citation `maDigitalTwin2024' on page 3 undefined on input line 30.
+Package natbib Warning: Citation `maDigitalTwin2024' on page 3 undefined on input line 24.
+
+) (./sec/4_method.tex
+
+Package natbib Warning: Citation `breiman2001rf' on page 3 undefined on input line 13.
 
 
-LaTeX Warning: Reference `fig:ablation' on page 1 undefined on input line 61.
-
-<figures/fig06_ablation_metrics.png, id=29, 1077.18436pt x 281.49165pt>
-File: figures/fig06_ablation_metrics.png Graphic file (type png)
-<use figures/fig06_ablation_metrics.png>
-Package pdftex.def Info: figures/fig06_ablation_metrics.png  used on input line 64.
-(pdftex.def)             Requested size: 496.85625pt x 129.83992pt.
-) (./sec/4_method.tex [3]
-
-Package natbib Warning: Citation `breiman2001rf' on page 4 undefined on input line 13.
-
-
-LaTeX Warning: Reference `sec:data' on page 4 undefined on input line 13.
+LaTeX Warning: Reference `sec:data' on page 3 undefined on input line 13.
 
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 14.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
 
-Package natbib Warning: Citation `dalal2005hog' on page 4 undefined on input line 15.
+Package natbib Warning: Citation `dalal2005hog' on page 3 undefined on input line 15.
 
 
-Package natbib Warning: Citation `he2017maskrcnn' on page 4 undefined on input line 16.
+Package natbib Warning: Citation `he2017maskrcnn' on page 3 undefined on input line 16.
 
 
-LaTeX Warning: Reference `sec:network' on page 4 undefined on input line 16.
+LaTeX Warning: Reference `sec:network' on page 3 undefined on input line 16.
 
-<figures/model.pdf, id=39, 508.7808pt x 132.39865pt>
+<figures/model.pdf, id=27, 508.7808pt x 132.39865pt>
 File: figures/model.pdf Graphic file (type pdf)
 <use figures/model.pdf>
 Package pdftex.def Info: figures/model.pdf  used on input line 26.
 (pdftex.def)             Requested size: 496.85625pt x 129.30128pt.
 
-LaTeX Warning: Reference `sec:network' on page 4 undefined on input line 28.
+LaTeX Warning: Reference `sec:network' on page 3 undefined on input line 28.
 
 
-LaTeX Warning: Reference `sec:network' on page 4 undefined on input line 28.
+LaTeX Warning: Reference `sec:network' on page 3 undefined on input line 28.
 
+[3]
 
 Package natbib Warning: Citation `he2016resnet' on page 4 undefined on input line 35.
 
@@ -507,149 +491,147 @@ Package natbib Warning: Citation `russakovskyImageNet2015' on page 4 undefined o
 
 Package natbib Warning: Citation `he2017maskrcnn' on page 4 undefined on input line 39.
 
-[4 <./figures/fig01_class_and_driver_balance.png> <./figures/fig06_ablation_metrics.png>]
 
-LaTeX Warning: Reference `fig:model' on page 5 undefined on input line 53.
-
-
-Package natbib Warning: Citation `ganin2016dann' on page 5 undefined on input line 60.
+LaTeX Warning: Reference `fig:model' on page 4 undefined on input line 53.
 
 
-LaTeX Warning: Reference `sec:robustness' on page 5 undefined on input line 60.
+Package natbib Warning: Citation `ganin2016dann' on page 4 undefined on input line 60.
 
 
-LaTeX Warning: Reference `eq:grl' on page 5 undefined on input line 60.
+LaTeX Warning: Reference `sec:robustness' on page 4 undefined on input line 60.
 
 
-Package natbib Warning: Citation `ganin2016dann' on page 5 undefined on input line 60.
+LaTeX Warning: Reference `eq:grl' on page 4 undefined on input line 60.
 
 
-LaTeX Warning: Reference `eq:conf' on page 5 undefined on input line 60.
+Package natbib Warning: Citation `ganin2016dann' on page 4 undefined on input line 60.
 
 
-Package natbib Warning: Citation `tzeng2015confusion' on page 5 undefined on input line 60.
+LaTeX Warning: Reference `eq:conf' on page 4 undefined on input line 60.
 
 
-Package natbib Warning: Citation `alvi2018turning' on page 5 undefined on input line 60.
+Package natbib Warning: Citation `tzeng2015confusion' on page 4 undefined on input line 60.
 
 
-LaTeX Warning: Reference `fig:model' on page 5 undefined on input line 60.
+Package natbib Warning: Citation `alvi2018turning' on page 4 undefined on input line 60.
 
 
-LaTeX Warning: Reference `tab:ablation_ladder' on page 5 undefined on input line 86.
+LaTeX Warning: Reference `fig:model' on page 4 undefined on input line 60.
 
 
-Package natbib Warning: Citation `loshchilovAdamW2019' on page 5 undefined on input line 94.
+LaTeX Warning: Reference `tab:ablation_ladder' on page 4 undefined on input line 86.
 
 
-Package natbib Warning: Citation `smithSuperconvergence2019' on page 5 undefined on input line 94.
-
-) (./sec/5_experiments.tex [5 <./figures/model.pdf>]
-
-LaTeX Warning: Reference `sec:data' on page 6 undefined on input line 8.
+Package natbib Warning: Citation `loshchilovAdamW2019' on page 4 undefined on input line 94.
 
 
-LaTeX Warning: Reference `tab:leakage_classical' on page 6 undefined on input line 14.
+Package natbib Warning: Citation `smithSuperconvergence2019' on page 4 undefined on input line 94.
+
+) (./sec/5_experiments.tex [4]
+
+LaTeX Warning: Reference `sec:data' on page 5 undefined on input line 8.
 
 
-LaTeX Warning: Reference `tab:leakage_classical' on page 6 undefined on input line 22.
+LaTeX Warning: Reference `tab:leakage_classical' on page 5 undefined on input line 14.
 
 
-LaTeX Warning: Reference `sec:experiments' on page 6 undefined on input line 51.
+LaTeX Warning: Reference `tab:leakage_classical' on page 5 undefined on input line 22.
 
 
-LaTeX Warning: Reference `sec:experiments' on page 6 undefined on input line 51.
+LaTeX Warning: Reference `sec:experiments' on page 5 undefined on input line 51.
+
+
+LaTeX Warning: Reference `sec:experiments' on page 5 undefined on input line 51.
 
 (./sec/tab_ablation_results.tex)
 
-LaTeX Warning: Reference `tab:ablation_results' on page 6 undefined on input line 63.
+LaTeX Warning: Reference `tab:ablation_results' on page 5 undefined on input line 63.
 
+[5 <./figures/model.pdf>]
 
 LaTeX Warning: Reference `tab:leakage_classical' on page 6 undefined on input line 68.
 
-[6]
-<figures/fig14_scaling.png, id=249, 1322.90234pt x 326.6604pt>
+<figures/fig14_scaling.png, id=236, 1322.90234pt x 326.6604pt>
 File: figures/fig14_scaling.png Graphic file (type png)
 <use figures/fig14_scaling.png>
 Package pdftex.def Info: figures/fig14_scaling.png  used on input line 80.
 (pdftex.def)             Requested size: 496.85625pt x 122.68675pt.
 
-
-LaTeX Warning: Reference `tab:ablation_results' on page 7 undefined on input line 81.
-
-
-LaTeX Warning: Reference `tab:ablation_results' on page 7 undefined on input line 81.
+LaTeX Warning: Reference `tab:ablation_results' on page 6 undefined on input line 81.
 
 
-LaTeX Warning: Reference `tab:ablation_results' on page 7 undefined on input line 81.
+LaTeX Warning: Reference `tab:ablation_results' on page 6 undefined on input line 81.
 
 
-LaTeX Warning: Reference `tab:ablation_results' on page 7 undefined on input line 81.
+LaTeX Warning: Reference `tab:ablation_results' on page 6 undefined on input line 81.
 
 
-LaTeX Warning: Reference `fig:scaling' on page 7 undefined on input line 85.
+LaTeX Warning: Reference `tab:ablation_results' on page 6 undefined on input line 81.
 
 
-LaTeX Warning: Reference `tab:ablation_results' on page 7 undefined on input line 94.
+LaTeX Warning: Reference `fig:scaling' on page 6 undefined on input line 85.
 
 
-LaTeX Warning: Reference `tab:adv_ablation' on page 7 undefined on input line 95.
+LaTeX Warning: Reference `tab:ablation_results' on page 6 undefined on input line 94.
 
 
-LaTeX Warning: Reference `tab:adv_ablation' on page 7 undefined on input line 133.
-
-[7]
-
-LaTeX Warning: Reference `tab:adv_ablation' on page 8 undefined on input line 144.
+LaTeX Warning: Reference `tab:adv_ablation' on page 6 undefined on input line 95.
 
 
-Package natbib Warning: Citation `ma2024vitdd' on page 8 undefined on input line 169.
+LaTeX Warning: Reference `tab:adv_ablation' on page 6 undefined on input line 133.
+
+[6]
+
+LaTeX Warning: Reference `tab:adv_ablation' on page 7 undefined on input line 144.
 
 
-Package natbib Warning: Citation `hssayeni2017' on page 8 undefined on input line 173.
+Package natbib Warning: Citation `ma2024vitdd' on page 7 undefined on input line 169.
 
 
-Package natbib Warning: Citation `essahraui2026' on page 8 undefined on input line 174.
+Package natbib Warning: Citation `hssayeni2017' on page 7 undefined on input line 173.
 
 
-Package natbib Warning: Citation `zhangCrossDriver' on page 8 undefined on input line 175.
+Package natbib Warning: Citation `essahraui2026' on page 7 undefined on input line 174.
 
 
-Package natbib Warning: Citation `doshiAnchorVIT' on page 8 undefined on input line 176.
+Package natbib Warning: Citation `zhangCrossDriver' on page 7 undefined on input line 175.
 
 
-Package natbib Warning: Citation `ma2024vitdd' on page 8 undefined on input line 177.
+Package natbib Warning: Citation `doshiAnchorVIT' on page 7 undefined on input line 176.
 
+
+Package natbib Warning: Citation `ma2024vitdd' on page 7 undefined on input line 177.
+
+[7 <./figures/fig14_scaling.png>]
 
 LaTeX Warning: Reference `tab:sota' on page 8 undefined on input line 208.
 
-[8 <./figures/fig14_scaling.png>]
 
-Package natbib Warning: Citation `ma2024vitdd' on page 9 undefined on input line 214.
-
-
-Package natbib Warning: Citation `mittal2023catcaps' on page 9 undefined on input line 214.
+Package natbib Warning: Citation `ma2024vitdd' on page 8 undefined on input line 214.
 
 
-LaTeX Warning: Reference `sec:leakage' on page 9 undefined on input line 217.
+Package natbib Warning: Citation `mittal2023catcaps' on page 8 undefined on input line 214.
 
 
-Package natbib Warning: Citation `hssayeni2017' on page 9 undefined on input line 218.
+LaTeX Warning: Reference `sec:leakage' on page 8 undefined on input line 217.
 
 
-Package natbib Warning: Citation `zhangCrossDriver' on page 9 undefined on input line 220.
+Package natbib Warning: Citation `hssayeni2017' on page 8 undefined on input line 218.
 
 
-Package natbib Warning: Citation `essahraui2026' on page 9 undefined on input line 220.
+Package natbib Warning: Citation `zhangCrossDriver' on page 8 undefined on input line 220.
 
 
-Package natbib Warning: Citation `doshiAnchorVIT' on page 9 undefined on input line 222.
+Package natbib Warning: Citation `essahraui2026' on page 8 undefined on input line 220.
 
 
-Package natbib Warning: Citation `ma2024vitdd' on page 9 undefined on input line 223.
+Package natbib Warning: Citation `doshiAnchorVIT' on page 8 undefined on input line 222.
 
 
-Package natbib Warning: Citation `celona2026dbmnet' on page 9 undefined on input line 228.
+Package natbib Warning: Citation `ma2024vitdd' on page 8 undefined on input line 223.
+
+
+Package natbib Warning: Citation `celona2026dbmnet' on page 8 undefined on input line 228.
 
 ) (./sec/6_error_analysis.tex
 
@@ -667,17 +649,12 @@ l.64 ...\columnwidth]{fig11c_error_persistent.png}
 Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
-<figures/Val_Conf_Matrix.png, id=272, 477.7047pt x 465.4188pt>
-File: figures/Val_Conf_Matrix.png Graphic file (type png)
-<use figures/Val_Conf_Matrix.png>
-Package pdftex.def Info: figures/Val_Conf_Matrix.png  used on input line 91.
-(pdftex.def)             Requested size: 237.13594pt x 231.0328pt.
-) (./sec/7_discussion.tex) (./sec/8_conclusion.tex) (./sec/9_statements.tex [9]
+) (./sec/7_discussion.tex [8]) (./sec/8_conclusion.tex) (./sec/9_statements.tex
 
-Package natbib Warning: Citation `pintelasLab6' on page 10 undefined on input line 14.
+Package natbib Warning: Citation `pintelasLab6' on page 9 undefined on input line 14.
 
 
-Package natbib Warning: Citation `pintelasLab7' on page 10 undefined on input line 14.
+Package natbib Warning: Citation `pintelasLab7' on page 9 undefined on input line 14.
 
 )
 
@@ -693,11 +670,11 @@ Package natbib Warning: Citation `tranDeepLDriving2018' undefined on input line 
 \tf@brf=\write4
 \openout4 = `main.brf'.
 
- [10 <./figures/Val_Conf_Matrix.png>])
+ [9])
 
 Package natbib Warning: There were undefined citations.
 
-[11] (./main.aux
+[10] (./main.aux
 
 Package natbib Warning: Citation(s) may have changed.
 (natbib)                Rerun to get citations correct.
@@ -721,28 +698,28 @@ Package rerunfilecheck Warning: File `main.out' has changed.
 
 Package rerunfilecheck Info: Checksums for `main.out':
 (rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  804ABD091742D2E0B25B5CD0D30EAAFF;4670.
+(rerunfilecheck)             After:  52553F37264D412A6D7E1BE7D4143F6F;4577.
 
 Package rerunfilecheck Warning: File `main.brf' has changed.
 (rerunfilecheck)                Rerun to get bibliographical references right.
 
 Package rerunfilecheck Info: Checksums for `main.brf':
-(rerunfilecheck)             Before: 1D5AE1696F43F3522E9C69D6708E467A;1944
+(rerunfilecheck)             Before: 49E9FFE51842A2203D886E243BF03266;1942
 (rerunfilecheck)             After:  D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 15187 strings out of 467525
- 252487 string characters out of 5418982
+ 15155 strings out of 467525
+ 251453 string characters out of 5418982
  728481 words of memory out of 5000000
- 43769 multiletter control sequences out of 15000+600000
+ 43742 multiletter control sequences out of 15000+600000
  666714 words of font info for 122 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  90i,12n,98p,1532b,637s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (11 pages, 1197703 bytes).
+Output written on main.pdf (10 pages, 955588 bytes).
 PDF statistics:
- 474 PDF objects out of 1000 (max. 8388607)
- 272 compressed objects within 3 object streams
- 91 named destinations out of 1000 (max. 500000)
- 26 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 455 PDF objects out of 1000 (max. 8388607)
+ 260 compressed objects within 3 object streams
+ 86 named destinations out of 1000 (max. 500000)
+ 11 words of extra memory for PDF output out of 10000 (max. 10000000)
 

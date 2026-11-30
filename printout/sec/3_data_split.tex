@@ -6,13 +6,7 @@ Between our three memembers, we split modification of the model into error analy
 
 \subsection{Dataset}
 We used the SFDD dataset, which consists of 22,424 labeled camera frames of 26 drivers performing ten different distracted (and safe) activites: safe driving (c0), texting with the right hand(c1), talking on the phoen with the right hand(c2), texting with the left hand(c3), talking on the phone with the left hand(c4), operating the radio (c5), drinking (c6), reaching behind (c7), fixing hair or makeup (c8) and talking to the passenger(c9).
-The ten classes provide nearly balanced data, but the number of frames per driver varies as seen in \cref{fig:leakage}. 
-\begin{figure*}
-    \centering
-    \includegraphics[width=\textwidth]{figures/fig01_class_and_driver_balance.png}
-    \caption{Comparison of total SFDD inputted drivers and distraction types}
-    \label{fig:leakage}
-\end{figure*}
+The ten classes provide nearly balanced data, but the number of frames per driver varies.
 The frame comes from a screenshots from recorded videos that State Farm took and trimmed into images, making some frames near duplicates of others.
 Images are rezied to $224\times244$ and cached.
 For the pose-guided models, a frozen KeyPoint R-CNN extracts nine upper-body keypoints (including nose, ears, shoulders, elbows, and wrists) per frame and detections occur with at least a confidence of 0.5
@@ -56,20 +50,15 @@ With only four test drivers, the absolute test scores are noisy, hence we also r
 The full model (with confussion los and pose) had already been scored on these four drivers in teh companion study, so its test results confirms previous results rather than new, independent evidence.
 
 %-------------------------------------------------------------------------
-\subsection{Metrics}
-The main metrics we aimed to measure were accuracy and macro-averaged F1--due to the fact that classes are close to balanced, the two metrics go hand in hand and can easily show patterns.
-Additionally, metrics are included for macro precision and recall. The side by side comparison can be denoted in \cref{fig:ablation}.
-\begin{figure*}
-    \centering
-    \includegraphics[width=\textwidth]{figures/fig06_ablation_metrics.png}
-    \caption{Accuracy, macro F1, and log-loss compared to the several models for testing.}
-    \label{fig:ablation}
-\end{figure*}
-Macro-averaged one vs rest ROC-AUC computed from the predicted probabilites and multiclass log-loss, which is the main metric required for the Kaggle competition.
-Log-loss matters here because accuracy is nearly saturated on all the test drives, while log-loss separates models by how confident and well calibrated they are.
-Cross-validation results are the mean $\pm$ standard deviation across folds.
-Differences between the configurations are computed and paired based on their fold, same as to the held-out drivers.
-The compansion studdy adds 95\% intervals on the paired differences. 
-Frozen-test results come from a single run per configuration, with accuracy per tset driver
-Measuring how much driver identity remains in the learned function, we also denoted the accuracy of a linear driver probe: a standardized logisitc refresion ($C=0.1$, at most 200 iterations) fittion on the 512-dimensional pooled visual features of the held out frames using the class split protocol.
-Chance levels were 0.137 on the held-out development drivers and 0.25 on the four test drivers.
+%\subsection{Metrics}
+%The main metrics we aimed to measure were accuracy and macro-averaged F1--due to the fact that classes are close to balanced, the two metrics go hand in hand and can easily show patterns.
+%Additionally, metrics are included for macro precision and recall. The side by side comparison can be denoted in \cref{tab:ablation_results}.
+
+%Macro-averaged one vs rest ROC-AUC computed from the predicted probabilites and multiclass log-loss, which is the main metric required for the Kaggle competition.
+%Log-loss matters here because accuracy is nearly saturated on all the test drives, while log-loss separates models by how confident and well calibrated they are.
+%Cross-validation results are the mean $\pm$ standard deviation across folds.
+%Differences between the configurations are computed and paired based on their fold, same as to the held-out drivers.
+%The compansion studdy adds 95\% intervals on the paired differences. 
+%Frozen-test results come from a single run per configuration, with accuracy per tset driver
+%Measuring how much driver identity remains in the learned function, we also denoted the accuracy of a linear driver probe: a standardized logisitc refresion ($C=0.1$, at most 200 iterations) fittion on the 512-dimensional pooled visual features of the held out frames using the class split protocol.
+%Chance levels were 0.137 on the held-out development drivers and 0.25 on the four test drivers.
