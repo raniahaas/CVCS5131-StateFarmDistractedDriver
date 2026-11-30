@@ -5,5 +5,10 @@
 % 3 or 4 sentences, with the headline test number and the main finding.
 
 Final conclusions.
-
+After evaluating the distracted driver classification, the imageNet-Pretrained model combine with pose features and confusion loss achieved 87.3\% mean cross-validation accuracy and 87.1\% macro-F1, 
+while reducing driver-identity probe from 71.3\% to 39.6\%. 
+The model still generated some high-confidence errors but they were concentrated on visually similar actions, 
+especially talking to passenger versus safe driving and doing makeup/hair versus drinking. 
+Their pose is similar enough for the model to make those predictions wrong. 
+Overall, pose and confusion loss achieved a higher accuracy and partially addressed the driver-identity problem.
 \TODO{Answer the research question in 3 or 4 sentences.}

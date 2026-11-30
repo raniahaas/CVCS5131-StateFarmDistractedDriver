@@ -28,6 +28,64 @@ Based on how similar some of the poses are such as texting and using the phone, 
 The largest issue that can be denoted from this data is the inability to generalize new drivers.
 Not only is this denoted in the accuracy, but the high cross entropy.
 
+To better understand the differences in the classes, we can look at the most frequent prediction errors and misclassified images, and errors by driver.
+
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Common Confusion Pairs:} Some common confusion pairs are (c9,c0), (c8,c6), (c2,c8). From Table 6, The ones with the most errors are C9 and C0 where it gets mistaken the most taking up 24\% of all the errors, this could be caused by the fact that verbal conversations do look like normal driving and vice versa. c8 and c6 are often misclassified as well because the actions of doing hair/makeup and drinking both bring the hand closer to the face.
+  
+  \item\textbf{Persistent Misclassified Images: }after doing the last fold, the model kept getting c9s as c8s, c2s as c7s, and c8s as c7s, those images were misclassified with high confidence as seen in Figure 5. One notable thing is that those actions often have similar arm and hand positions, this could mean that a static pose can be ambiguous when the driver or the action is not clearly visible so these cases do not support that the drivers caused these errors.
+
+  \item\textbf{Errors by drivers: } Performance across held-out drivers are varied. The model successfully reduced the error rates on the held-out drivers such as p072 and p081 by 27.2\% and 25.6\% as seen in table 7, but also increased around 5-7\% on the training drivers. One driver particularly still holds that most error rate on both A-I and F-I model, which is driver p072. This could be caused by ambiguous frames, or their poses and hand positions might differ from training but image inspections will be needed to determine wether the cause is related to pose, visibility or distribution of activities
+\end{itemize}
+
+
+\begin{table}[t]
+\centering
+\caption{Top five class-confusion pairs for Model F-I across driver-disjoint cross-validation folds, accounting for 54.0\% of all misclassifications.}
+\label{tab:error-pairs}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+True $\rightarrow$ Predicted & Errors & Error Share \\
+\midrule
+Talking to passenger (c9) $\rightarrow$ safe driving (c0) & 593 & 24.0\% \\
+Safe driving (c0) $\rightarrow$ talking to passenger (c9) & 402 & 16.3\% \\
+Hair/makeup (c8) $\rightarrow$ drinking (c6) & 140 & 5.7\% \\
+Drinking (c6) $\rightarrow$ hair/makeup (c8) & 103 & 4.2\% \\
+Talking on phone, right (c2) $\rightarrow$ hair/makeup (c8) & 94 & 3.8\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=1\columnwidth]{fig11c_error_persistent.png}
+  \caption{Persistent misclassified images from last fold.}
+  \label{fig:your_label}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Top five drivers ranked by Model F-I error rate across driver-disjoint cross-validation folds.}
+\label{tab:driver-errors}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Driver & A-I Error Rate & F-I Error Rate & $\Delta$ (F-I $-$ A-I) \\
+\midrule
+\texttt{p072} & 69.7\% & 42.5\% & $-27.2\%$ \\
+\texttt{p012} & 16.5\% & 23.9\% & $+7.4\%$ \\
+\texttt{p056} & 13.1\% & 18.6\% & $+5.5\%$ \\
+\texttt{p081} & 43.7\% & 18.1\% & $-25.6\%$ \\
+\texttt{p039} & 11.1\% & 18.0\% & $+6.9\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
 \begin{figure}[t]
   \centering
     \includegraphics[width=\linewidth]{figures/Val_Conf_Matrix.png}
