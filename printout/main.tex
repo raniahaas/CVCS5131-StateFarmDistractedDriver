@@ -5,13 +5,25 @@
 % \input{preamble}
 \newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO :#1]}}}
 \graphicspath{{figures/}}
+\setlength{\textfloatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{7pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+\renewcommand{\arraystretch}{0.92}
+\makeatletter
+% Default is 3.25ex before the heading, which stretches into large gaps between paragraphs.
+\renewcommand{\paragraph}{%
+  \@startsection{paragraph}{4}{\z@}{0.45ex \@plus 0.2ex \@minus 0.1ex}{-0.8em}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
 
 \definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
 \usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
 
 %%%%%%%%% PAPER ID
 \def\paperID{1}
-\def\confName{5031}
+\def\confName{CS5131}
 \def\confYear{2026}
 
 %%%%%%%%% AUTHORS
@@ -48,10 +60,11 @@ Cincinnati, OH, USA\\
 \input{sec/7_discussion}
 \input{sec/8_conclusion}
 \input{sec/9_statements}
+\clearpage
 {
     \small
-    \nocite{maDigitalTwin2024, xiongDrivingBehavior2026, tranDeepLDriving2018}
-    \bibliographystyle{ieeenat_fullname}
+    \nocite{maDigitalTwin2024, tranDeepLDriving2018}
+    \bibliographystyle{ieeenat_fullname_unsrt}
     \bibliography{main}
 }
 

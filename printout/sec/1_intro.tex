@@ -1,62 +1,15 @@
 \section{Introduction}
 \label{sec:intro}
 
-Collisions caused by distracted driving remain one of the largest safety
-issues on the road, injuring over 300,000 people annually in the United
-States~\cite{nhtsa2026} and posing a major concern for drivers, automakers,
-and insurers alike. A widely studied benchmark for automated in-cabin
-monitoring is the State Farm Distracted Driver Detection (SFDDD) dataset,
-originally released as a Kaggle competition to advance vision-based
-distraction recognition.
+Collisions caused by distracted driving remain one of the largest safety issues on the road, injuring over 300,000 people annually in the United States~\cite{nhtsa2026} and posing a major concern for drivers, automakers, and insurers alike. A widely studied benchmark for automated in-cabin monitoring is the State Farm Distracted Driver Detection (SFDDD) dataset, originally released as a Kaggle competition to advance vision-based distraction recognition.
 
-SFDDD contains 22,424 frames of 26 drivers performing ten activities,
-captured as sequential video grabs that leave many frames nearly identical.
-Under a random frame split, the same driver lands on both sides, allowing
-models to clear 99\% accuracy simply by recognizing the driver rather than
-the distraction~\cite{yan2016driving,mittal2023catcaps,ma2024vitdd}. As prior
-cross-driver studies note~\cite{eraqi2019driver,zhangCrossDriver}, published
-results cannot be compared without distinguishing the split protocol, since
-a high score may reflect either the person or the activity.
+SFDDD contains 22,424 frames of 26 drivers performing ten activities, sampled from continuous video clips where consecutive frames are nearly identical. Under a random frame split, the same driver lands on both sides, allowing models to clear 99\% accuracy simply by recognizing the driver rather than the distraction~\cite{mittal2023catcaps,ma2024vitdd}. As prior cross-driver studies note~\cite{eraqi2019driver,zhangCrossDriver}, published results cannot be compared without distinguishing the split protocol, since a high score may reflect either the person or the activity.
 
-We ask whether a convolutional neural network (CNN) trained on SFDDD learns
-\emph{who} the driver is or \emph{what} they are doing, and how to curb its
-reliance on driver identity. Using strict driver-grouped evaluation---3-fold
-cross-validation over 22 development drivers alongside 4 frozen test drivers
-scored once---we benchmark classical Random Forest
-baselines~\cite{breiman2001rf,dalal2005hog} against a controlled ResNet-18
-ablation ladder~\cite{he2016resnet} trained both from scratch and from
-ImageNet weights~\cite{russakovskyImageNet2015}. To block appearance
-shortcuts, we test shoulder-normalized upper-body pose
-fusion~\cite{he2017maskrcnn} alongside a training-only driver-identity
-adversary comparing gradient reversal (GRL)~\cite{ganin2016dann} against
-uniform confusion loss~\cite{tzeng2015confusion,alvi2018turning}.
+We ask whether a convolutional neural network (CNN) trained on SFDDD learns \emph{who} the driver is or \emph{what} they are doing, and how to curb its reliance on driver identity. We evaluate every model under a strict driver-grouped protocol, combining 3-fold cross-validation over 22 development drivers with 4 frozen test drivers. Within this protocol, we benchmark classical Random Forest baselines~\cite{breiman2001rf,dalal2005hog} against a controlled ResNet-18~\cite{he2016resnet} ablation ladder trained both from scratch and from ImageNet weights~\cite{russakovskyImageNet2015}. To block appearance shortcuts, we test two complementary additions to the visual backbone. We fuse shoulder-normalized upper-body pose keypoints~\cite{he2017maskrcnn}, and attach a training-only driver adversary that compares standard gradient reversal (GRL)~\cite{ganin2016dann} against a bounded uniform confusion loss~\cite{tzeng2015confusion,alvi2018turning}.
 
-Our main contributions are as follows:
+\noindent Our work makes three contributions to this problem.
 \begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Driver leakage and classical baselines.} Moving from random
-  to driver-grouped folds drops ImageNet ResNet-18 from 0.997 to
-  $0.855 \pm 0.051$ accuracy, a classical HOG Random Forest from 0.994 to
-  0.590, and from-scratch ResNet-18 from 0.997 to 0.507. By contrast, a
-  Random Forest on 9 body-centered keypoints reaches 0.795, outperforming
-  every from-scratch CNN.
-  \item \textbf{Why gradient reversal fails.} Standard GRL barely lowers
-  visual driver identifiability because its unbounded loss lets the
-  backbone relabel drivers instead of erasing them. Switching to a bounded
-  uniform confusion loss removes over 60\% of excess visual identity across
-  linear and nonlinear probes at zero test-time cost.
-  \item \textbf{Pose-guided synergy, calibration, and robustness.} Pairing
-  confusion loss with body-centered pose fusion (\texttt{F-I}) lifts
-  cross-validation accuracy by 1.8 points ($0.873 \pm 0.021$), roughly
-  halves fold-to-fold spread, and cuts errors on the two hardest
-  development drivers by over 25 points. On the four frozen test drivers,
-  where driver-to-driver spread keeps raw accuracy close to baseline
-  (0.927 vs.\ 0.934), the clearer gains appear in calibration (0.286 vs.\
-  0.408 log-loss) and the driver-identity probe (0.389 vs.\ 0.558).
-  \item \textbf{Driver scaling and protocol-aware SOTA comparison.} Scaling
-  the training pool from 5 to 22 drivers shows that pose fusion and
-  adversarial regularization help most when drivers are scarce and that
-  accuracy has not saturated at 22 drivers. Finally, we qualify our results
-  strictly by split protocol against recent SFDDD CNN, Transformer, and
-  disentanglement
-  benchmarks~\cite{hssayeni2017,essahraui2026,zhangCrossDriver,doshiAnchorVIT,ma2024vitdd,celona2026dbmnet}.
+  \item \textbf{Driver-leakage and geometric baselines.} Enforcing driver-disjoint folds drops accuracy from above 99\% to 85.5\% for ImageNet ResNet-18, 59.0\% for a classical HOG Random Forest, and 50.7\% from scratch. By contrast, a Random Forest on nine shoulder-normalized upper-body keypoints reaches 79.5\%, outperforming every from-scratch CNN.
+  \item \textbf{Diagnosing why gradient reversal fails.} Standard GRL only partly lowers visual driver identifiability because its unbounded loss lets the backbone defeat the adversary head without erasing driver cues. Switching to a bounded uniform confusion loss removes over 60\% of excess visual identity across linear and nonlinear probes at zero test-time cost.
+  \item \textbf{Pose-guided synergy, calibration, and cross-driver robustness.} Pairing confusion loss with body-centered pose fusion (\texttt{F-I}) lifts cross-validation accuracy to 87.3\%, cuts fold deviation from 5.1 to 2.1 points, and cuts hardest-driver error from 69.7\% to 42.5\%. On the four frozen test drivers, \texttt{F-I} maintains comparable accuracy at 92.7\% while improving calibration from 0.408 to 0.286 log-loss and lowering the ID probe from 0.558 to 0.389. These gains widen when training drivers are scarce, and performance is still rising at 22 drivers. The test accuracy of \texttt{F-I} is in line with recent results on unseen drivers~\cite{essahraui2026,zhangCrossDriver,ma2024vitdd}, although the splits differ and the scores are not directly comparable.
 \end{itemize}

@@ -1,64 +1,20 @@
 \section{Dataset and Split Protocol}
-\label{sec:data}
-We modeled our original model from a previous submission on Kaggle created by Emmanuel Pintelas, training the model using ResNets and transfer learning. 
-The final accuracy with three epochs was 81.9\%. 
-Between our three memembers, we split modification of the model into error analysis \& split protocol, convolution networks \& saturation, and development of non-neural networks.
+\label{sec:dataset}
 
-\subsection{Dataset}
-We used the SFDD dataset, which consists of 22,424 labeled camera frames of 26 drivers performing ten different distracted (and safe) activites: safe driving (c0), texting with the right hand(c1), talking on the phoen with the right hand(c2), texting with the left hand(c3), talking on the phone with the left hand(c4), operating the radio (c5), drinking (c6), reaching behind (c7), fixing hair or makeup (c8) and talking to the passenger(c9).
-The ten classes provide nearly balanced data, but the number of frames per driver varies.
-The frame comes from a screenshots from recorded videos that State Farm took and trimmed into images, making some frames near duplicates of others.
-Images are rezied to $224\times244$ and cached.
-For the pose-guided models, a frozen KeyPoint R-CNN extracts nine upper-body keypoints (including nose, ears, shoulders, elbows, and wrists) per frame and detections occur with at least a confidence of 0.5
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/model.pdf}
+  \caption{\textbf{Architecture overview (Configs~\texttt{D-I} and~\texttt{F-I}).} A $224 \times 224$ frame passes through a ResNet-18 visual stream (blue) and an optional body-centered pose stream (orange), whose embeddings are concatenated to predict the 10 distraction classes. During training, a driver head attaches to the visual embedding $\mathbf{f}_{\text{vis}}$ to learn driver identity (red dashed arrow) while sending adversarial gradients back into the visual backbone to erase it (purple dashed arrows). See Section~\ref{sec:network} for full details.}
+  \label{fig:model}
+\end{figure*}
 
+\paragraph{Dataset.}
+We evaluate on the SFDDD dataset, which comprises 22,424 dashboard-camera frames of 26 drivers performing ten nearly balanced activities, safe driving (\texttt{c0}), texting right/left (\texttt{c1}/\texttt{c3}), phone call right/left (\texttt{c2}/\texttt{c4}), operating the radio (\texttt{c5}), drinking (\texttt{c6}), reaching behind (\texttt{c7}), hair and makeup (\texttt{c8}), and talking to a passenger (\texttt{c9}). Frames are sampled from continuous video clips, so consecutive images of the same driver are near-duplicates, and image counts vary noticeably across subjects. All RGB frames are resized to $224 \times 224$ to match standard ImageNet ResNet-18 input dimensions. For pose-guided models, a frozen Keypoint R-CNN~\cite{he2017maskrcnn} extracts nine upper-body keypoints (nose, ears, shoulders, elbows, and wrists) per frame at a confidence threshold of 0.5.
 
-%-------------------------------------------------------------------------
-\subsection{Split Protocol}
-This protocol addresses pitfall from earlier distract-driver studies, such as Yan et al.~\cite{yan2016driving}, 
-evaluated posture classification using random frame-level splits, where random video frames give 
-almost identical images of the same subject and vehicle interior to be in both training and test sets. Where as, Eraqi et al.~\cite{eraqi2019driver}, showed that frame-level splits severly 
-overestimate real-world deployment accuracy through driver and background memorization. That establishes driver-disjoint splitting as a more accurate way for benchmark measuring the true cross-subject generalization.
-
-Since there are only 26 drivers and each appears several hundred of times in the dataset with near identical frames, the driver rather than the image is the unit we generalize over.
-Every split in this study is maded by the driver, not the frame as the model may pickup on exterior motifs rather than the distracted behavior. 
-Based on results from \cite{maDigitalTwin2024}, we used a 70\% training 30\% test split on our final model.
-
-\textbf{Frozen test set. }
-Four drivers (p012, p031, p050, and p052; total of 3,011 frames) were chosen by a seeded random draw (seed 42) before any training occured and were set to teh side.
-They are anot apart of any fold, validation curve, tuning decision or model selection.
-Each final model is trained on all 22 ramining development drivers (19,413) frames for a 15 epochs, without any early stopping, and is scored once on the test drivers after the final epoch.
-
-\textbf{Development folds. }
-The 22 development drivers are divided by driver ID into three folds, grouped by cross-validation so each fold can train on 14-15 drivers and validate with the remaining 7-8 not used during training. 
-Each development driver is validated exactly once as well as all ten classes in training and validation.
-Every configuration uses the same fold and the same seed, so all comparison are paired based on their fold.
-A companion study (a five-folded group cross-validation on the same development drivers) uses the same test drivers and confirmation for runs.
-
-\textbf{Leakage and scaling controls. }
-To measure how much a frame-level split overstates accuracy, we trained the baseline on a random stratified split of the development frames (using 2/3 for training and the remaining 1/3 for validation), where frames of the same driver fall on both sides.
-Then, we compare it with the driver-grouped folds and with a single class-complete grouped split (14 trainind drives with 12,946 frames and 8 validation drivers with 6,467 frames).
-In the scaling analysis, the models are trained on 25, 50, 75, and 100\% of the development drivers (5, 11, 15, and 22) and each is scored once on the test drivers.
-
-\textbf{Driver-identity probe. }
-The probe splits frames by action class: it is trained on classes c0-c4 (safe driving, talking, and texting) and is then tested on c5-9 (remainder of distractions).
-Then, the roles are swapped and the two scores are averaged.
-This prevents the probe from matching a frame to the nearest identical frame of the same action.
-Additionally, drivers presented in both of the halves are used.
-
-\textbf{Limitations. }
-With only four test drivers, the absolute test scores are noisy, hence we also report the accuracy per test driver and are relying more on the cross-validation for the ablation claims.
-The full model (with confussion los and pose) had already been scored on these four drivers in teh companion study, so its test results confirms previous results rather than new, independent evidence.
-
-%-------------------------------------------------------------------------
-%\subsection{Metrics}
-%The main metrics we aimed to measure were accuracy and macro-averaged F1--due to the fact that classes are close to balanced, the two metrics go hand in hand and can easily show patterns.
-%Additionally, metrics are included for macro precision and recall. The side by side comparison can be denoted in \cref{tab:ablation_results}.
-
-%Macro-averaged one vs rest ROC-AUC computed from the predicted probabilites and multiclass log-loss, which is the main metric required for the Kaggle competition.
-%Log-loss matters here because accuracy is nearly saturated on all the test drives, while log-loss separates models by how confident and well calibrated they are.
-%Cross-validation results are the mean $\pm$ standard deviation across folds.
-%Differences between the configurations are computed and paired based on their fold, same as to the held-out drivers.
-%The compansion studdy adds 95\% intervals on the paired differences. 
-%Frozen-test results come from a single run per configuration, with accuracy per tset driver
-%Measuring how much driver identity remains in the learned function, we also denoted the accuracy of a linear driver probe: a standardized logisitc refresion ($C=0.1$, at most 200 iterations) fittion on the 512-dimensional pooled visual features of the held out frames using the class split protocol.
-%Chance levels were 0.137 on the held-out development drivers and 0.25 on the four test drivers.
+\paragraph{Driver-Disjoint Split Protocol.}
+With only 26 subjects and hundreds of near-duplicate frames per driver, SFDDD requires models to generalize across unseen people rather than individual frames. Every split except the random leakage control is therefore driver-disjoint.
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Frozen test set.} Four drivers (\texttt{p014}, \texttt{p041}, \texttt{p050}, and \texttt{p052}, totaling 3,011 frames) are randomly selected and frozen before any training, excluded from all cross-validation folds and model selection. Final models train on all 22 remaining development drivers (19,413 frames) and are scored on this test set after training.
+  \item \textbf{Development folds.} We partition the 22 development drivers into 3 non-overlapping folds, each training on 14--15 drivers and validating on the remaining 7--8 unseen drivers. Every development driver is thus evaluated out-of-fold once, and all configurations share identical folds for paired comparisons. To verify that our adversarial findings do not depend on a single fold partition, our adversary study (Sec.~\ref{sec:robustness}) confirms key variants on a 5-fold driver-grouped split (17--18 train, 4--5 validation) across multiple random seeds.
+  \item \textbf{Leakage and scaling controls.} To measure leakage directly, we compare 3-fold driver-grouped accuracy against a stratified random frame split ($2/3$ train, $1/3$ validation) of the same development frames. For generalization scaling, models train on 25\%, 50\%, 75\%, and 100\% of development drivers (5, 11, 16, and 22) and are scored on the four frozen test drivers.
+\end{itemize}

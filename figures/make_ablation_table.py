@@ -189,8 +189,8 @@ def main() -> None:
         " & \\multicolumn{4}{c}{Frozen Test (4 Drivers)} \\\\",
         "    \\cmidrule(lr){3-6} \\cmidrule(l){7-10}",
         # The CV and test blocks use the same column names so they read side by side.
-        "    ID & Configuration & Acc & Macro-F1 & Log-Loss & Probe"
-        " & Acc & Macro-F1 & Log-Loss & Probe \\\\",
+        "    Model & Configuration & Acc & Macro-F1 & Log-Loss & ID Probe"
+        " & Acc & Macro-F1 & Log-Loss & ID Probe \\\\",
         "    \\midrule",
     ]
     for i, (init, suffix) in enumerate(INITS):

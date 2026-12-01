@@ -1,27 +1,10 @@
-% Unnumbered closing statements. Keep each to a few sentences so they fit the page budget.
+\section*{Reproducibility and Disclosures}
 
-\section*{Reproducibility and Compute}
-% R9. Source: README.md, pyproject.toml and uv.lock, distracted_driver.ipynb Section 13 and
-% adversarialStudy.ipynb Section 12 (compute tables).
-% Repository URL, environment (Python 3.12, uv), seed 42, the notebooks to run in order,
-% hardware (RTX 5070 Ti Laptop GPU), GPU-hours for training, one-time pose extraction, and
-% CPU hours for the classical models.
-\TODO{Repository link, environment, seeds, hardware, and GPU-hours.}
+\paragraph{Reproducibility and Compute.}
+Code, environment (\texttt{Python 3.12}, \texttt{uv}, \texttt{PyTorch 2.11}, \texttt{CUDA 12.8}), fixed seeds (42 main, 42--44 companion test, 43--45 confirmation), and reproduction scripts are at \url{https://github.com/raniahaas/CVCS5131-StateFarmDistractedDriver}. All neural runs used one NVIDIA RTX 5070 Ti Laptop GPU (12.8\,GB VRAM), taking 5.4 GPU-hours for the main study (5.0\,h training, 0.4\,h pose extraction) plus 11.9 GPU-hours for the companion adversarial study.
 
-\section*{Codebase and Attribution}
+\paragraph{Codebase Attribution.}
+Early data-loading and ResNet boilerplate referenced two Kaggle notebooks~\cite{pintelasLab6,pintelasLab7}. The evaluated pipeline (driver-disjoint splits, baselines, pose fusion, adversaries, probes, scaling, and error analysis) was rewritten from scratch on \texttt{torchvision}.
 
-Early data-loading and ResNet fine-tuning boilerplate referenced two Kaggle
-educational notebooks for this competition~\cite{pintelasLab6,pintelasLab7}.
-The pipeline evaluated in this paper was rewritten from scratch on top of
-\texttt{torchvision} model architectures and pretrained weights, including the
-driver-disjoint split protocol, classical and pose-based baselines,
-body-centered pose fusion, domain-adversarial heads (gradient reversal and
-uniform confusion loss), identity probes, and scaling and error analyses.
-
-\section*{AI Tool Disclosure}
-% R11. Required. Omitting it counts as academic dishonesty. Name the tools and what they were
-% used for (code, debugging, writing or editing text, figures). Keep it factual.
-% The notebooks already carry this notice. Edit the wording below so it matches what the
-% team actually did, including any use for the report text.
-Generative AI tools were used as coding assistants in preparing the code for this project.
-The authors reviewed all AI-assisted code and text and take responsibility for its correctness and for the reported results including: Claude, Gemini, and Cursor.
+\paragraph{AI Tool Disclosure.}
+Generative AI tools (Claude, Gemini, and Cursor) were used for code development, debugging, figure formatting, and editing and polishing text. All experimental designs, analyses, and reported results were verified by the authors, who take full responsibility for their accuracy and integrity.

@@ -6,7 +6,7 @@ Usage:
 Writes ``methodology.pdf`` (vector, for LaTeX) and ``methodology.png`` (preview, 300 dpi)
 to ``output_dir`` (default: the folder containing this script). Only needs matplotlib.
 
-Colour code (matches the ablation ladder in novelApproach.ipynb):
+Color code:
     blue   = baseline fine-tuned CNN (A)      orange = + semantic flip (B)
     green  = + driver adversary / GRL (C)     purple = + pose fusion (D, full model)
 """

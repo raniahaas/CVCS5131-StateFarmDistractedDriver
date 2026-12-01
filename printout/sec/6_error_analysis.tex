@@ -1,91 +1,58 @@
 \section{Error Analysis}
-\label{sec:errors}
-
-% Budget: about 0.8 column-pages plus one figure. Rubric: 5 pts, the largest report item.
-% "Real failure cases shown, patterns identified, explanations proposed."
-% Sources: Section 8.3b (fig11b_error_corrected, fig11c_error_persistent,
-% table_error_pairs.csv, table_error_by_class.csv, table_error_by_driver.csv),
-% Section 8.3 (fig11_gradcam), Section 8.1 (fig09 confusion matrices, fig08 per-class F1).
-% Structure:
-%   1. Overall error rate of the final model and the top confusion pairs with counts.
-%   2. A figure of real failure frames with Grad-CAM (persistent mistakes, plus 1 or 2
-%      corrected ones). Check data use rules before showing frames.
-%   3. Name each pattern and give a proposed cause (for example c0 vs. c9 differ only by a
-%      small head turn, c8 shares the raised hand with the phone classes).
-%   4. Per-driver concentration (the worst drivers) and a proposed cause, marked as a
-%      hypothesis unless checked.
-%   5. Where the full model helps and where it hurts the baseline (frames fixed vs. broken).
-% The paragraphs below are the earlier draft from the first model. Replace the numbers with
-% the final model's numbers, and replace the figure with fig09 or fig15.
-
-Error analysis included metrics not previously shown for the model to help better determine accuracy, bias, as well as allow us to be able to determine the best modifications for finetuning.
-New statistics included: entropy loss, F1 precision, and total accuracy. These were accomplished by using sklearn metrics to be computed after and during the model.
-
-Originally, the model did not fair the best with an accuracy of 51.8\%.
-Recall was the highest with the driver operating the radio at 0.91, and steadily declined from mid 0.6 in makeup, texing, and reaching behind range down to 0.16 when talking to the passenger.
-Based on how similar some of the poses are such as texting and using the phone, the recall is a significantly higher due to the clusters it creates by similarity.
-
-The largest issue that can be denoted from this data is the inability to generalize new drivers.
-Not only is this denoted in the accuracy, but the high cross entropy.
-
-To better understand the differences in the classes, we can look at the most frequent prediction errors and misclassified images, and errors by driver.
-
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Common Confusion Pairs:} Some common confusion pairs are (c9,c0), (c8,c6), (c2,c8). From Table~\ref{tab:error-pairs}, The ones with the most errors are C9 and C0 where it gets mistaken the most taking up 24\% of all the errors, this could be caused by the fact that verbal conversations do look like normal driving and vice versa. c8 and c6 are often misclassified as well because the actions of doing hair/makeup and drinking both bring the hand closer to the face.
-  
-  \item\textbf{Persistent Misclassified Images: }after doing the last fold, the model kept getting c9s as c8s, c2s as c7s, and c8s as c7s, those images were misclassified with high confidence as seen in Figure~\ref{fig:persistent-errors}. One notable thing is that those actions often have similar arm and hand positions, this could mean that a static pose can be ambiguous when the driver or the action is not clearly visible so these cases do not support that the drivers caused these errors.
-
-  \item\textbf{Errors by drivers: } Performance across held-out drivers are varied. The model successfully reduced the error rates on the held-out drivers such as p072 and p081 by 27.2\% and 25.6\% as seen in Table~\ref{tab:driver-errors}, but also increased around 5-7\% on the training drivers. One driver particularly still holds that most error rate on both A-I and F-I model, which is driver p072. This could be caused by ambiguous frames, or their poses and hand positions might differ from training but image inspections will be needed to determine wether the cause is related to pose, visibility or distribution of activities
-\end{itemize}
-
-
-\begin{table}[t]
-\centering
-\caption{Top five class-confusion pairs for Model F-I across driver-disjoint cross-validation folds, accounting for 54.0\% of all misclassifications.}
-\label{tab:error-pairs}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lrr}
-\toprule
-True $\rightarrow$ Predicted & Errors & Error Share \\
-\midrule
-Talking to passenger (c9) $\rightarrow$ safe driving (c0) & 593 & 24.0\% \\
-Safe driving (c0) $\rightarrow$ talking to passenger (c9) & 402 & 16.3\% \\
-Hair/makeup (c8) $\rightarrow$ drinking (c6) & 140 & 5.7\% \\
-Drinking (c6) $\rightarrow$ hair/makeup (c8) & 103 & 4.2\% \\
-Talking on phone, right (c2) $\rightarrow$ hair/makeup (c8) & 94 & 3.8\% \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
+\label{sec:error}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=1\columnwidth]{figures/fig11c_error_persistent.png}
-  \caption{Persistent misclassified images from last fold.}
-  \label{fig:persistent-errors}
+  \includegraphics[width=\columnwidth]{figures/fig11c_error_persistent_paper.pdf}
+  \caption{\textbf{Representative high-confidence misclassifications of \texttt{F-I} on the final fold.} Three of its six most confident errors (97--98\%). The top row shows RGB frames with detected keypoints (green), and the bottom row predicted-class Grad-CAM on stage-4 features.}
+  \label{fig:failures}
 \end{figure}
 
+\paragraph{Class Confusion Patterns.}
+Across all three driver-grouped folds, five ordered class pairs account for 54.0\% of \texttt{F-I}'s errors (Table~\ref{tab:confusion_pairs}). Bidirectional confusion between \emph{talking to passenger} (\texttt{c9}) and \emph{safe driving} (\texttt{c0}) dominates at 40.3\% of all mistakes (24.0\% \texttt{c9}$\rightarrow$\texttt{c0} and 16.3\% \texttt{c0}$\rightarrow$\texttt{c9}). Both actions share two-hands-on-wheel torso posture. On a single static frame without temporal motion or audio, only subtle head turns or mouth cues separate them. A second cluster involves hand-near-face actions. Confusing \emph{hair and makeup} (\texttt{c8}) with \emph{drinking} (\texttt{c6}) accounts for 9.9\% of mistakes, and \emph{talking on phone, right} (\texttt{c2}) predicted as \texttt{c8} adds 3.8\%, because upper-body arm geometry overlaps whenever the held object (phone, cup, or brush) is partially occluded. Per-class F1 is lowest for \texttt{c9} (0.617), \texttt{c0} (0.718), and \texttt{c8} (0.760), while the other seven classes all exceed 0.90.
+
 \begin{table}[t]
-\centering
-\caption{Top five drivers ranked by Model F-I error rate across driver-disjoint cross-validation folds.}
-\label{tab:driver-errors}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lrrr}
-\toprule
-Driver & A-I Error Rate & F-I Error Rate & $\Delta$ (F-I $-$ A-I) \\
-\midrule
-\texttt{p072} & 69.7\% & 42.5\% & $-27.2\%$ \\
-\texttt{p012} & 16.5\% & 23.9\% & $+7.4\%$ \\
-\texttt{p056} & 13.1\% & 18.6\% & $+5.5\%$ \\
-\texttt{p081} & 43.7\% & 18.1\% & $-25.6\%$ \\
-\texttt{p039} & 11.1\% & 18.0\% & $+6.9\%$ \\
-\bottomrule
-\end{tabular}%
-}
+  \centering
+  \small
+  \caption{\textbf{Top five class-confusion pairs for \texttt{F-I}.} Aggregated across 3-fold driver-grouped cross-validation (54.0\% of all errors).}
+  \label{tab:confusion_pairs}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    True $\rightarrow$ Predicted & Errors & Share \\
+    \midrule
+    Talking to passenger (\texttt{c9}) $\rightarrow$ safe driving (\texttt{c0}) & 593 & 24.0\% \\
+    Safe driving (\texttt{c0}) $\rightarrow$ talking to passenger (\texttt{c9}) & 402 & 16.3\% \\
+    Hair/makeup (\texttt{c8}) $\rightarrow$ drinking (\texttt{c6}) & 140 & 5.7\% \\
+    Drinking (\texttt{c6}) $\rightarrow$ hair/makeup (\texttt{c8}) & 103 & 4.2\% \\
+    Phone, right (\texttt{c2}) $\rightarrow$ hair/makeup (\texttt{c8}) & 94 & 3.8\% \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
+\begin{table}[t]
+  \centering
+  \small
+  \caption{\textbf{Hardest development drivers under \texttt{F-I}.} Out-of-fold error rates across 3-fold driver-grouped cross-validation compared against the visual baseline (\texttt{A-I}). $\Delta$ denotes \texttt{F-I} minus \texttt{A-I} in percentage points.}
+  \label{tab:driver_errors}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Driver & \texttt{A-I} Err. & \texttt{F-I} Err. & $\Delta$ \\
+    \midrule
+    \texttt{p072} & 69.7\% & 42.5\% & $-27.2$ \\
+    \texttt{p012} & 16.5\% & 23.9\% & $+7.4$ \\
+    \texttt{p056} & 13.1\% & 18.6\% & $+5.5$ \\
+    \texttt{p081} & 43.7\% & 18.1\% & $-25.6$ \\
+    \texttt{p039} & 11.1\% & 18.0\% & $+6.9$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
+\paragraph{Qualitative Grad-CAM and Pose Inspection.}
+Figure~\ref{fig:failures} shows three of \texttt{F-I}'s six most confident errors on the final fold. Grad-CAM, which highlights the regions that raise a class's score, fires broadly on the torso and steering wheel for the predicted class, away from the raised hand in cols.~1 and~2. The peak of the class activation map shows how strongly the image supports each class. It reaches only 0.03, 0.33, and 0.70 logits for the true class, against 7.7--9.0 for the predicted class. Across all 997 errors on this fold, the median peaks are 0.35 and 4.05, suggesting that the image stream largely misses the cue for the correct action.
 
+To see whether image or pose causes these errors, we split the logit gap between the predicted and true classes into one term for each stream. The classifier is linear, so this split is exact up to a small class bias. The image is the main cause, favoring the wrong class in 79.5\% of errors (as in col.~2), compared with 38.8\% for pose. Pose can still be costly, driving 71\% of the gap in cols.~1 and~3. In col.~1 the raised arm's keypoints land on the seat. In col.~3 they are well placed, but arms near the wheel likely resemble safe driving when pose cannot see the phone.
 
-\TODO{Failure-case figure with Grad-CAM, named patterns, and proposed causes.}
+\paragraph{Per-Driver Error Distribution.}
+Per-driver error rates across held-out validation folds (Table~\ref{tab:driver_errors}) reveal a clear worst-case robustness trade-off. Relative to the visual baseline (\texttt{A-I}), \texttt{F-I} sharply reduces errors on the two hardest unseen subjects, \texttt{p072} (69.7\% to 42.5\%) and \texttt{p081} (43.7\% to 18.1\%), while incurring smaller increases on others, the largest being 5.5 to 7.4 points (\texttt{p012}, \texttt{p056}, and \texttt{p039}). This compression of worst-driver failures is consistent with \texttt{F-I} cutting fold deviation from 5.1 to 2.1 points (Table~\ref{tab:ablation_results}). Even after this improvement, \texttt{p072} (the smallest driver subset in SFDDD) remains the hardest subject under both models, possibly due to distinctive seating posture and frequent arm occlusion.

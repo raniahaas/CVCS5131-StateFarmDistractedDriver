@@ -1,0 +1,11 @@
+,value
+errors,997.0
+"median peak, predicted class (errors)",4.0497
+"median peak, true class (errors)",0.3548
+median peak (correct frames),15.206
+median image term,1.4599
+median pose term,-0.2618
+image favors the wrong class (share),0.7954
+pose favors the wrong class (share),0.3882
+pose term exceeds image term (share),0.2628
+correct frames,5668.0

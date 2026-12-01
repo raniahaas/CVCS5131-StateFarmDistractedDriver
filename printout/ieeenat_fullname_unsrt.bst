@@ -1358,7 +1358,6 @@ FUNCTION {presort}
 
 ITERATE {presort}
 
-SORT
 
 STRINGS { longest.label last.label next.extra }
 
@@ -1413,7 +1412,6 @@ FUNCTION {bib.sort.order}
 
 ITERATE {bib.sort.order}
 
-SORT
 
 FUNCTION {begin.bib}
 {   preamble$ empty$

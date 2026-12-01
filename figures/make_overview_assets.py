@@ -33,7 +33,7 @@ IMAGENET_MEAN, IMAGENET_STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
 
 
 class InferenceNet(nn.Module):
-    """Inference-only copy of ``DriverNet`` in novelApproach.ipynb (no driver head).
+    """Inference-only copy of ``DriverNet`` in distracted_driver.ipynb (no driver head).
 
     Module names match the notebook so its saved state dict loads directly.
     """
