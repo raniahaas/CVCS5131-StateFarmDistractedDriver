@@ -1,7 +1,7 @@
 \section*{Reproducibility and Disclosures}
 
 \paragraph{Reproducibility and Compute.}
-Code, environment (\texttt{Python 3.12}, \texttt{uv}, \texttt{PyTorch 2.11}, \texttt{CUDA 12.8}), fixed seeds (42 main, 42--44 companion test, 43--45 confirmation), and reproduction scripts are at \url{https://github.com/raniahaas/CVCS5131-StateFarmDistractedDriver}. All neural runs used one NVIDIA RTX 5070 Ti Laptop GPU (12.8\,GB VRAM), taking 5.4 GPU-hours for the main study (5.0\,h training, 0.4\,h pose extraction) plus 11.9 GPU-hours for the companion adversarial study.
+Code, environment (\texttt{Python 3.12}, \texttt{uv}, \texttt{PyTorch 2.11}, \texttt{CUDA 12.8}), fixed seeds (42 main, 42--44 companion test, 43--45 confirmation), and reproduction scripts are at \url{https://github.com/raniahaas/CVCS5131-StateFarmDistractedDriver}. All neural runs used one NVIDIA RTX 5070 Ti Laptop GPU (12.8\,GB VRAM), taking 5.4 GPU-hours for the main study (5.0\,h training, 0.4\,h pose extraction) plus $\sim$12.1 GPU-hours for the companion adversarial study.
 
 \paragraph{Codebase Attribution.}
 Early data-loading and ResNet boilerplate referenced two Kaggle notebooks~\cite{pintelasLab6,pintelasLab7}. The evaluated pipeline (driver-disjoint splits, baselines, pose fusion, adversaries, probes, scaling, and error analysis) was rewritten from scratch on \texttt{torchvision}.

@@ -12,12 +12,12 @@ We test whether a ResNet-18 classifies distracted driving better on **unseen dri
 | Notebook | GPU-hours | Hardware |
 |---|---:|---|
 | `distracted_driver.ipynb` (main study) | **5.4** (5.0 training + 0.4 one-time pose extraction) | NVIDIA RTX 5070 Ti Laptop GPU, 12.8 GB VRAM |
-| `adversarial_study.ipynb` (companion study, optional) | **11.9** | same GPU |
-| **Total** | **17.3** | |
+| `adversarial_study.ipynb` (companion study, optional) | **12.1** (11.9 logged in Section 19 + 0.18 from the Section 16 `baseline + pose` test runs) | same GPU |
+| **Total** | **17.5** | |
 
 All runs used torch 2.11, CUDA 12.8 and mixed precision. The classical baselines add 0.03 CPU-hours. The compute budget section of each notebook (Section 13 in the main study, Section 19 in the companion) breaks the time down by stage. A slower GPU takes proportionally longer.
 
-The companion's 11.9 GPU-hours leaves out the three `baseline + pose` test models of its Section 16, because their scores were not stored and their time was not logged. Those three runs took about 0.2 GPU-hours more (estimated from the 3.5 minutes per run of the matching confusion models in `outputs/adversarial/test_second_look.json`). The notebook now stores them in `test_first_look.json` on the next run.
+*Note on Section 19's table.* Because of a logging bug in the committed run, Section 19's summary table reports 11.90 GPU-hours and omits the three `baseline + pose` test runs of Section 16 (`test_first_look.json`). Section 16's saved output shows those runs took 10 min 54 s (about 0.18 GPU-hours), which brings the companion's training time to about 12.1 GPU-hours. The notebook code saves these runs on future executions, and the completed experiments were not rerun.
 
 ## Files
 
@@ -95,7 +95,7 @@ Model architectures and pretrained weights come from `torchvision`. Published me
 
 ## Data use
 
-The State Farm data is used under the Kaggle competition rules and is not redistributed. Neither `data/` nor the image caches are in this repository. The committed notebook outputs and figures show a few example frames for the error analysis.
+The State Farm data is used under the Kaggle competition rules and is not redistributed. Neither `data/` nor the image caches are in this repository. The committed notebook outputs and figures show a few example frames for Figure 1 and the error analysis.
 
 ## AI usage
 
