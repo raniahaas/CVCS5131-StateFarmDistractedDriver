@@ -102,14 +102,15 @@ Chao Yan, Frans Coenen, and Bailing Zhang.
   Savakis]{hssayeni2017}
 Murtadha~D. Hssayeni, Sagar Saxena, Raymond Ptucha, and Andreas Savakis.
 \newblock Distracted driver detection: Deep learning vs handcrafted features.
-\newblock In \emph{IS\&T Electronic Imaging, Imaging and Multimedia Analytics
-  in a Web and Mobile World}, 2017.
+\newblock \emph{IS\&T Electronic Imaging, Imaging and Multimedia Analytics in a
+  Web and Mobile World}, 2017\penalty0 (10):\penalty0 20--26, 2017.
 
 \bibitem[Tran et~al.(2018)Tran, Do, Sheng, Bai, and
   Chowdhary]{tranDeepLDriving2018}
-Duy Tran, Ha~Mahn Do, Weihua Sheng, He Bai, and Girish Chowdhary.
+Duy Tran, Ha~Manh Do, Weihua Sheng, He Bai, and Girish Chowdhary.
 \newblock Real-time detection of distracted driving based on deep learning.
-\newblock \emph{IET}, 12, 2018.
+\newblock \emph{IET Intelligent Transport Systems}, 12\penalty0 (10):\penalty0
+  1210--1219, 2018.
 
 \bibitem[Doshi(2025)]{doshiAnchorVIT}
 Vivan Doshi.
@@ -130,7 +131,8 @@ Yunsheng Ma, Runjia Du, Amr Abdelraouf, Kyungtae Han, Rohit Gupta, and Ziran
 Luigi Celona, Simone Bianco, and Paolo Napoletano.
 \newblock Cross-camera distracted driver classification through feature
   disentanglement and contrastive learning.
-\newblock \emph{IEEE Trans. Intell. Transp. Syst.}, 27\penalty0 (5), 2026.
+\newblock \emph{IEEE Trans. Intell. Transp. Syst.}, 27\penalty0 (5):\penalty0
+  5149--5162, 2026.
 
 \bibitem[Loshchilov and Hutter(2019)]{loshchilovAdamW2019}
 Ilya Loshchilov and Frank Hutter.
@@ -141,18 +143,21 @@ Ilya Loshchilov and Frank Hutter.
 Leslie~N. Smith and Nicholay Topin.
 \newblock Super-convergence: Very fast training of neural networks using large
   learning rates.
-\newblock In \emph{Proc. SPIE}, 2019.
+\newblock In \emph{Artificial Intelligence and Machine Learning for
+  Multi-Domain Operations Applications, Proc. SPIE 11006}, page 1100612, 2019.
 
-\bibitem[Pintelas()]{pintelasLab6}
+\bibitem[Pintelas(2026)]{pintelasLab6}
 Emmanuel Pintelas.
 \newblock Image-based {ML} master: Vision classification ({Lab} 6).
 \newblock Kaggle notebook,
-  \url{https://www.kaggle.com/code/emmanuelpintelas/image-based-ml-master-vision-classification}.
+  \url{https://www.kaggle.com/code/emmanuelpintelas/image-based-ml-master-vision-classification},
+  2026.
 
-\bibitem[{Pintelas}()]{pintelasLab7}
+\bibitem[{Pintelas}(2026)]{pintelasLab7}
 Emmanuel {Pintelas}.
 \newblock Lec 9, {ML} {Lab} 7: Transfer learning with residual networks.
 \newblock Kaggle notebook,
-  \url{https://www.kaggle.com/code/emmanuelpintelas/lec-9-ml-lab-7-transfer-learning-ml-master}.
+  \url{https://www.kaggle.com/code/emmanuelpintelas/lec-9-ml-lab-7-transfer-learning-ml-master},
+  2026.
 
 \end{thebibliography}
