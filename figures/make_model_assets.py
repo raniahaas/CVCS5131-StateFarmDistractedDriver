@@ -8,6 +8,8 @@ fusion, confusion-loss driver adversary) and saves what the figure shows: the ke
 body-centered pose vector, a PCA image of each ResNet stage, the Grad-CAM map, the class
 probabilities, and the driver head's probabilities. Also copies the CV driver-probe accuracy of
 A-I and F-I from the ablation table. Writes ``figures/assets/model_assets.npz``.
+
+AI-generated with Claude for a one-off figure generation step. The authors checked its output.
 """
 
 import csv
@@ -21,7 +23,7 @@ from sklearn.decomposition import PCA
 from torch import nn
 from torchvision import models
 
-from figures.make_overview_assets import (
+from figures.common import (
     COCO_IDX,
     IMG_SIZE,
     POSE_SCORE_THRESH,

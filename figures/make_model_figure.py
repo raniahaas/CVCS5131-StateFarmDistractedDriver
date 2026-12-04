@@ -7,6 +7,8 @@ Needs ``figures/assets/model_assets.npz`` from ``make_model_assets.py``, so ever
 number in the figure is a real output of the final model F-I on one frame of an unseen test driver.
 Writes ``model.pdf`` (vector) and ``model.png`` (300 dpi). The canvas is 100 x 40 units with the
 same aspect ratio as the figure, so circles stay round.
+
+AI-generated with Claude for a one-off figure generation step. The authors checked its output.
 """
 
 import sys

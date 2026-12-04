@@ -1,6 +1,6 @@
 # =============================================================================
 # State Farm Distracted Driver Detection
-# Result tables, figures and the two executed *_final notebooks and logs are tracked
+# Result tables, figures and the two executed notebooks are tracked
 # on purpose so results are visible without rerunning. Model weights and caches are not.
 # =============================================================================
 
@@ -60,13 +60,6 @@ htmlcov/
 printout/*.log
 
 # -----------------------------------------------------------------------------
-# Secrets and local configuration
-# -----------------------------------------------------------------------------
-.env
-.env.*
-kaggle.json
-
-# -----------------------------------------------------------------------------
 # Editors and IDEs (shared VS Code settings stay tracked)
 # -----------------------------------------------------------------------------
 .vscode/*
@@ -75,12 +68,6 @@ kaggle.json
 .idea/
 *.swp
 *~
-
-# -----------------------------------------------------------------------------
-# AI assistant local state
-# -----------------------------------------------------------------------------
-.claude/
-.swarm/
 
 # -----------------------------------------------------------------------------
 # Operating system

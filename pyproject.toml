@@ -15,10 +15,11 @@ dependencies = [
     "ipykernel>=6.29",
     "jupyter>=1.0",
     "scikit-image>=0.26.0",
+    "scipy>=1.18.1",
 ]
 
 # ---------------------------------------------------------------------------
-# Hardware note: developed on a laptop with an NVIDIA GeForce RTX 5070 (12 GB VRAM,
+# Hardware note: developed on a laptop with an NVIDIA GeForce RTX 5070 Ti (12.8 GB VRAM,
 # Blackwell architecture, compute capability sm_120, driver 610.71 / CUDA 13.3).
 # Blackwell GPUs need a PyTorch build compiled against CUDA >= 12.8, so torch and
 # torchvision are pulled from the official cu128 wheel index instead of PyPI (whose
@@ -51,7 +52,7 @@ dev = [
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-extend-exclude = ["kaggleDownloads", "printout"]   # third-party / LaTeX material, not our code
+extend-exclude = ["printout"]   # LaTeX material, not code
 
 [tool.ruff.lint]
 select = [
@@ -68,9 +69,6 @@ select = [
 ignore = [
     "E741",      # ambiguous variable names (l, I, O): fine for short math-style names
 ]
-
-[tool.ruff.lint.isort]
-known-first-party = ["learned_models"]
 
 [tool.ruff.lint.per-file-ignores]
 # Notebook cells are scripts that share one namespace and are written compactly.
@@ -94,7 +92,7 @@ docstring-code-format = true
 [tool.pyrefly]
 python-version = "3.12"
 project-includes = ["*.py", "*.ipynb"]
-project-excludes = ["**/.venv/**", "kaggleDownloads/**", "printout/**", "cache/**", "outputs/**", "data/**"]
+project-excludes = ["**/.venv/**", "printout/**", "cache/**", "outputs/**", "data/**"]
 search-path = ["."]
 
 # The notebooks lean on matplotlib/pandas/torch idioms whose stubs are imprecise (e.g. plt.subplots() unpacking,

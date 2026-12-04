@@ -11,6 +11,8 @@ and without the per-map rescaling, so peaks can be compared between classes. No 
 Needs the dataset index, the image and keypoint caches, ``checkpoint.pkl`` and
 ``final_model_F-I.pt`` (the last-fold model) from the main study. Writes
 ``outputs/main/table_error_decomposition.csv`` and ``table_error_decomposition_cases.csv``.
+
+AI-generated with Claude for a one-off analysis of the saved results. The authors checked it.
 """
 
 import pickle
@@ -20,7 +22,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from figures.make_overview_assets import IMG_SIZE, InferenceNet, pose_features
+from figures.common import IMG_SIZE, InferenceNet, pose_features
 
 ROOT = Path(__file__).resolve().parent.parent
 MAIN = ROOT / "outputs" / "main"

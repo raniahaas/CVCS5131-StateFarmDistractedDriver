@@ -8,6 +8,8 @@ Reads ``outputs/main/table_summary.csv`` (3-fold CV, "mean ± std" strings) and
 ``tabular`` environment to ``printout/sec/tab_ablation_results.tex``. Within each
 initialization block, the best value of every column is bold (highest accuracy and macro-F1,
 lowest log-loss and driver probe), compared after rounding to the printed 3 decimals.
+
+AI-generated with Claude for a one-off table generation step. The authors checked its output.
 """
 
 import csv

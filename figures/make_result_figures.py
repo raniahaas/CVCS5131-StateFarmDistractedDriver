@@ -5,6 +5,8 @@ Usage:
 
 Reads ``outputs/main/table_scaling_runs.csv`` and the panels of
 ``outputs/main/figures/fig11c_error_persistent.png``. No model is run.
+
+AI-generated with Claude for a one-off figure update. The authors checked its output.
 """
 
 from pathlib import Path
